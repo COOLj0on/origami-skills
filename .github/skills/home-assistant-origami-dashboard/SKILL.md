@@ -22,6 +22,12 @@ Consult the relevant source before relying on an option or generating a card:
 - [Origami dashboard examples and guides](https://github.com/hazymorning/origami/tree/main/dashboard)
 - [Origami example catalog](./references/patterns.md#start-from-an-origami-dashboard-example)
 - [Origami module matrix](./references/module-matrix.md)
+- [Complete dashboard examples and declared dependencies](./examples/manifest.yaml)
+- [Optional request brief and response handoff](./references/request-brief.md)
+- [Accessibility and mobile dashboard guidance](./references/accessibility-mobile.md)
+- [Acceptance review record](./references/acceptance-review.md)
+- [Compatibility and verification matrix](./references/compatibility.md)
+- [Troubleshooting guide](./references/troubleshooting.md)
 - [Bubble Card configuration reference](https://github.com/Clooos/Bubble-Card/blob/main/README.md)
 - [Bubble Card module documentation](https://github.com/Clooos/Bubble-Card/blob/main/src/modules/module-documentation.md) only when a task actually involves authoring a Bubble Card module.
 
@@ -71,11 +77,18 @@ Do not create a new Bubble Card module unless the user specifically asks for mod
 
 - For a new card or view, provide complete, paste-ready YAML for the requested scope and identify where it belongs when that is known.
 - For an edit, change only the requested portion and preserve the surrounding configuration.
+- Keep the handoff concise: result/files, YAML or diff, dependencies, placeholders/assumptions, and the actual validation level.
 - List any helper, script, integration, theme, Bubble Card module, or resource that must be installed or configured. Include its required YAML only when it is in scope.
 - Use confirmed entity IDs. If placeholders are unavoidable, label each one clearly and enumerate what the user must replace.
 - Do not claim that YAML was tested in Home Assistant unless it was actually loaded or validated there.
+- Do not claim visual, accessibility, responsive, or touch validation unless a rendered dashboard was actually checked at the relevant target size/device.
 - Use [the pattern library](./references/patterns.md) for a starting point, then adapt it to the user's versions, entities, and existing dashboard.
 - Use [the module matrix](./references/module-matrix.md) to find candidates, but verify details in the full upstream module reference.
+- Use [complete dashboard examples](./examples/manifest.yaml) as structural starting points only; their `example_*` entity IDs must be replaced with confirmed entities.
+- Use the [compatibility matrix](./references/compatibility.md) to distinguish documented requirements from actual runtime testing.
+- Use the [troubleshooting guide](./references/troubleshooting.md) to diagnose common setup and behavior issues without guessing at unsupported options.
+- Use the [optional request brief](./references/request-brief.md) when useful; its fields are not a mandatory questionnaire.
+- Apply [accessibility and mobile guidance](./references/accessibility-mobile.md) where relevant, and do not claim those qualities were tested without a rendered check.
 - Use [the skill test cases](./references/test-cases.md) when checking or refining the workflow; these are manual acceptance scenarios, not automated tests.
 - Use [the reference maintenance notes](./references/source-maintenance.md) when updating upstream-derived behavior or examples.
 - Use [the Copilot agent runtime checklist](./references/agent-runtime-check.md) when verifying the custom agent in its actual harness.

@@ -8,6 +8,12 @@ Un skill GitHub Copilot pour créer, modifier et dépanner des tableaux de bord 
 - `.github/skills/home-assistant-origami-dashboard/SKILL.md` — méthode, règles de conception et garde-fous.
 - `.github/skills/home-assistant-origami-dashboard/references/patterns.md` — modèles YAML et liens vers les exemples du tableau de bord Origami.
 - `.github/skills/home-assistant-origami-dashboard/references/module-matrix.md` — compatibilité, rôle et prérequis des 11 modules Origami.
+- `.github/skills/home-assistant-origami-dashboard/examples/` — dashboards complets d'exemple et manifeste des entités/modules/prérequis.
+- `.github/skills/home-assistant-origami-dashboard/references/compatibility.md` — matrice des versions documentées et limites des vérifications effectuées.
+- `.github/skills/home-assistant-origami-dashboard/references/troubleshooting.md` — diagnostic par symptôme et prochaines vérifications sûres.
+- `.github/skills/home-assistant-origami-dashboard/references/request-brief.md` — brief facultatif à copier et format de restitution attendu.
+- `.github/skills/home-assistant-origami-dashboard/references/accessibility-mobile.md` — repères d’accessibilité et d’usage mobile, sans prétendre valider le rendu.
+- `.github/skills/home-assistant-origami-dashboard/references/acceptance-review.md` — résultats des vérifications effectuées et limites des contrôles runtime.
 - `.github/skills/home-assistant-origami-dashboard/references/test-cases.md` — scénarios manuels d’acceptation.
 - `.github/skills/home-assistant-origami-dashboard/references/agent-runtime-check.md` — vérification manuelle de l’agent dans le harness Copilot réel.
 - `.github/skills/home-assistant-origami-dashboard/references/source-maintenance.md` — provenance et entretien des références.
@@ -26,9 +32,17 @@ L'agent personnalisé se trouve dans `.github/agents/`. Il limite sa liste d'out
 
 ## Validation et maintenance
 
-Exécutez localement `python -m pip install PyYAML` puis `python .github/skills/home-assistant-origami-dashboard/scripts/validate_skill.py`. Le workflow GitHub Actions lance le même contrôle. Celui-ci vérifie les frontmatters, les liens Markdown locaux et la syntaxe des blocs YAML d’exemple ; il ne valide pas les templates Origami ni le rendu dans Home Assistant.
+Exécutez localement `python -m pip install PyYAML` puis `python .github/skills/home-assistant-origami-dashboard/scripts/validate_skill.py`. Le workflow GitHub Actions lance le même contrôle. Celui-ci vérifie les frontmatters, les liens Markdown locaux, les blocs YAML, les dashboards complets, les entités/modules déclarés et les liens entre les pop-ups et leurs hashes. Il ne valide pas les templates Origami ni le rendu dans Home Assistant.
 
 Pour le test de l’agent, suivez `references/agent-runtime-check.md` dans le harness Copilot cible : la CI ne peut pas confirmer le chargement du skill ou l’application effective de la liste d’outils. Les références amont sont datées et révisées dans `references/source-maintenance.md`.
+
+Le brief de demande est facultatif : il aide à préciser les entités, interactions et appareils visés, mais ne doit pas devenir un questionnaire bloquant. Les recommandations mobiles/accessibilité sont des heuristiques ; la validation statique ne vérifie pas le rendu, le contraste ni l’usage tactile.
+
+## Licence
+
+Le contenu original de ce dépôt est distribué sous licence [MIT](./LICENSE). Les extraits dérivés d’Origami ou de Bubble Card restent soumis à leurs licences amont respectives ; voir [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
+
+Les changements notables sont consignés dans [CHANGELOG.md](./CHANGELOG.md).
 
 ## Références principales
 

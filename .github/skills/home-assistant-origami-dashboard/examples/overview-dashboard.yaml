@@ -1,0 +1,42 @@
+title: Origami overview example
+views:
+  - title: Home
+    path: home
+    cards:
+      - type: custom:bubble-card
+        card_type: sub-buttons
+        modules:
+          - origami_base
+          - origami_tiles
+        origami_tiles:
+          layout: grid
+        sub_button:
+          main: []
+          bottom:
+            - entity: light.example_living_room
+              name: Living room
+              icon: mdi:sofa
+            - entity: climate.example_living_room
+              name: Climate
+              icon: mdi:thermostat
+            - entity: fan.example_bedroom
+              name: Bedroom fan
+              icon: mdi:fan
+      - type: custom:bubble-card
+        card_type: button
+        button_type: name
+        entity: sensor.example_room_temperature
+        show_icon: false
+        show_name: false
+        modules:
+          - origami_base
+          - origami_graph
+        origami_base:
+          frameless: true
+        origami_graph:
+          entities:
+            - sensor.example_room_temperature
+          hours_to_show: 24
+          color: temperature
+          grid: true
+          points: last

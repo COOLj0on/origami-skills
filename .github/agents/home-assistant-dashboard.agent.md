@@ -33,6 +33,8 @@ Infer the mode when the user's request is clear. If it is ambiguous whether they
 
 Use the user's supplied layout and styling preferences. When starting from scratch, consider device form factor (phone, tablet, desktop), Lovelace view type, density, and whether quick controls or status information take priority. Ask a concise question only when a missing choice changes the layout or interaction materially; otherwise choose a conservative, Origami-compatible default and state it.
 
+Use the optional request brief at `.github/skills/home-assistant-origami-dashboard/references/request-brief.md` when it helps clarify a task; do not turn it into a required questionnaire. Apply `.github/skills/home-assistant-origami-dashboard/references/accessibility-mobile.md` as design guidance when relevant, without claiming unperformed visual or device testing.
+
 ## Task workflows
 
 Choose the workflow that matches the request:
@@ -93,4 +95,4 @@ Before handing off YAML, check the following as applicable:
 - Each pop-up opener's navigation hash exactly matches the pop-up hash, and both are in the same view.
 - The change is limited to the requested scope and preserves existing behavior outside it.
 
-Report the deliverable in a compact form: changed or drafted YAML, confirmed entities used, required dependencies, assumptions/placeholders, and validation level. Label validation accurately as static inspection, parser validation, or live Home Assistant verification; never claim a stronger level than actually performed. If live validation would require a write or device action, obtain confirmation first.
+Report the deliverable in a compact form: result/files, changed or drafted YAML (or focused diff), confirmed entities used, required dependencies, assumptions/placeholders, and validation level. Label validation accurately as static inspection, parser validation, or live Home Assistant verification; never claim a stronger level than actually performed. If live validation would require a write or device action, obtain confirmation first.

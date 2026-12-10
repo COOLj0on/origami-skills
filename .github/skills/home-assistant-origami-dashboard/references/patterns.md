@@ -2,6 +2,8 @@
 
 These are compact starting points, not universal configurations. Check the linked module reference and the user's installed versions before using an option. Replace every example entity with a confirmed entity from the user's Home Assistant instance. The IDs below are documentation examples, not real user entities.
 
+Some YAML patterns are based on upstream Origami or Bubble Card examples. Their upstream licenses remain applicable; see [third-party notices](../../../../THIRD_PARTY_NOTICES.md).
+
 ## Start from an Origami dashboard example
 
 When a request resembles a part of the published Origami dashboard, inspect that part's README and YAML before using a generic pattern. Its README usually explains requirements, setup, entity IDs, and optional blocks; keep those dependencies when adapting the example and replace only entities and behavior confirmed for the user's home.

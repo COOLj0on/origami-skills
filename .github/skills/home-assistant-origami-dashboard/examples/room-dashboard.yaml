@@ -1,0 +1,79 @@
+title: Origami room example
+views:
+  - title: Living room
+    path: living-room
+    cards:
+      - type: custom:bubble-card
+        card_type: button
+        button_type: name
+        name: Living room
+        icon: mdi:sofa
+        modules:
+          - origami_base
+        tap_action:
+          action: navigate
+          navigation_path: '#popup_living_room'
+        button_action:
+          tap_action:
+            action: navigate
+            navigation_path: '#popup_living_room'
+      - type: custom:bubble-card
+        card_type: button
+        button_type: switch
+        entity: light.example_living_room
+        name: Living room lights
+        icon: mdi:lightbulb-group
+        modules:
+          - origami_base
+        sub_button:
+          bottom:
+            - entity: light.example_living_room
+              name: Brightness
+              sub_button_type: slider
+              always_visible: true
+              allow_light_slider_to_0: true
+      - type: custom:bubble-card
+        card_type: button
+        button_type: switch
+        entity: climate.example_living_room
+        name: Living room climate
+        icon: mdi:thermostat
+        modules:
+          - origami_base
+          - origami_climate
+      - type: custom:bubble-card
+        card_type: media-player
+        button_type: state
+        entity: media_player.example_living_room
+        name: Living room speaker
+        icon: mdi:speaker
+        modules:
+          - origami_base
+          - origami_media
+        origami_media:
+          layout: speaker
+      - type: custom:bubble-card
+        card_type: pop-up
+        hash: '#popup_living_room'
+        name: Living room
+        button_type: name
+        show_icon: false
+        modules:
+          - origami_base
+          - origami_popup
+        cards:
+          - type: custom:bubble-card
+            card_type: button
+            button_type: switch
+            entity: light.example_living_room
+            name: Living room lights
+            modules:
+              - origami_base
+          - type: custom:bubble-card
+            card_type: button
+            button_type: switch
+            entity: climate.example_living_room
+            name: Living room climate
+            modules:
+              - origami_base
+              - origami_climate

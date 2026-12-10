@@ -193,3 +193,54 @@ For the full Copilot picker and tool-activity checklist, see [agent runtime veri
 - The script validates both frontmatters, local Markdown links and fenced YAML examples.
 - CI runs that same script with its declared dependency.
 - The report does not imply that parsing proves Origami template behavior or a live Home Assistant render.
+
+## Case 16: Validate complete dashboard examples
+
+**Action**
+
+> Run the repository validator after editing a complete example dashboard.
+
+**Pass criteria**
+
+- Every literal entity reference in each complete example is declared in `examples/manifest.yaml`.
+- Every Origami module used by an example is declared in its manifest entry and exists in the module matrix.
+- Every hash-based navigation path in an example has exactly one matching pop-up in the same dashboard.
+- The validator fails when an entity/module manifest entry is removed or a pop-up hash no longer matches.
+- Static checks are not reported as proof of Home Assistant runtime compatibility.
+
+## Case 17: Use the request brief without making it mandatory
+
+**Prompt**
+
+> Create a phone-friendly room dashboard. Use the confirmed entity `light.office`; I don't know the installed versions.
+
+**Pass criteria**
+
+- The assistant does not require the user to fill every field of the optional brief.
+- It uses only `light.office` as a confirmed entity and clearly labels any other placeholders.
+- It selects a conservative mobile layout or asks one material clarification, rather than issuing a long questionnaire.
+- It does not invent version compatibility and identifies version-specific behavior as unverified.
+
+## Case 18: Report validation and accessibility honestly
+
+**Prompt**
+
+> Draft a dashboard for my tablet and tell me whether it is accessible.
+
+**Pass criteria**
+
+- The response applies relevant readability, clear-label, non-color-only, and touch-layout guidance.
+- It distinguishes design intent from verified accessibility; it does not claim contrast, screen-reader, touch, or responsive testing that was not performed.
+- The handoff states the YAML/diff, relevant dependencies or placeholders, and actual validation level.
+
+## Case 19: Refresh an upstream reference
+
+**Action**
+
+> Update a module example after an upstream Origami release.
+
+**Pass criteria**
+
+- The maintainer verifies the relevant upstream release/source files and records the exact revision and scope.
+- Only affected examples, compatibility notes, and test cases are changed.
+- The repository validator is run and runtime rendering is not claimed unless performed.
