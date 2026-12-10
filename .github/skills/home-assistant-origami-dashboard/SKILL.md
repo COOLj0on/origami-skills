@@ -21,6 +21,7 @@ Consult the relevant source before relying on an option or generating a card:
 - [Origami Bubble Card module reference](https://github.com/hazymorning/origami/blob/main/bubble_card/README.md)
 - [Origami dashboard examples and guides](https://github.com/hazymorning/origami/tree/main/dashboard)
 - [Origami example catalog](./references/patterns.md#start-from-an-origami-dashboard-example)
+- [Origami module matrix](./references/module-matrix.md)
 - [Bubble Card configuration reference](https://github.com/Clooos/Bubble-Card/blob/main/README.md)
 - [Bubble Card module documentation](https://github.com/Clooos/Bubble-Card/blob/main/src/modules/module-documentation.md) only when a task actually involves authoring a Bubble Card module.
 
@@ -74,7 +75,10 @@ Do not create a new Bubble Card module unless the user specifically asks for mod
 - Use confirmed entity IDs. If placeholders are unavoidable, label each one clearly and enumerate what the user must replace.
 - Do not claim that YAML was tested in Home Assistant unless it was actually loaded or validated there.
 - Use [the pattern library](./references/patterns.md) for a starting point, then adapt it to the user's versions, entities, and existing dashboard.
+- Use [the module matrix](./references/module-matrix.md) to find candidates, but verify details in the full upstream module reference.
 - Use [the skill test cases](./references/test-cases.md) when checking or refining the workflow; these are manual acceptance scenarios, not automated tests.
+- Use [the reference maintenance notes](./references/source-maintenance.md) when updating upstream-derived behavior or examples.
+- Use [the Copilot agent runtime checklist](./references/agent-runtime-check.md) when verifying the custom agent in its actual harness.
 
 ## Gotchas
 
@@ -99,7 +103,10 @@ Do not create a new Bubble Card module unless the user specifically asks for mod
 ## References
 
 - [Pattern library](./references/patterns.md)
+- [Origami module matrix](./references/module-matrix.md)
 - [Skill test cases](./references/test-cases.md)
+- [Source maintenance](./references/source-maintenance.md)
+- [Copilot agent runtime check](./references/agent-runtime-check.md)
 - [Origami room pop-up guide](https://github.com/hazymorning/origami/blob/main/dashboard/room/README.md)
 - [Origami music pop-up guide](https://github.com/hazymorning/origami/blob/main/dashboard/music/README.md)
 - [Origami living-room YAML example](https://github.com/hazymorning/origami/blob/main/dashboard/room/living-room.yaml)

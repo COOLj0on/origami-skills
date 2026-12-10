@@ -1,0 +1,24 @@
+# Origami module matrix
+
+Use this matrix to locate the relevant module, then read its full section in the [Origami module reference](https://github.com/hazymorning/origami/blob/main/bubble_card/README.md) before generating configuration. Supported card types are from the Origami reference; confirm behavior against the user's installed version.
+
+| Module | Bubble Card card types | What it adds | Dependencies and checks | Origami example |
+|---|---|---|---|---|
+| `origami_base` | Button, media-player, cover, climate, select, calendar, separator, sub-buttons, pop-up | Shared frame, text/color behavior, options, templates, and helpers for modules | Base is global and runs before other Origami modules. A card using only Base options must list `origami_base`; other Origami modules depend on Base being installed. Theme required for Origami colors/sizes. | [Room cards](https://github.com/hazymorning/origami/tree/main/dashboard/room) |
+| `origami_fan` | Button | Spins the fan icon according to speed and direction | Requires Base and a fan entity. Speed controls depend on the fan's supported features. A timer requires separate helper/script/automation logic. | [Fan dashboard](https://github.com/hazymorning/origami/tree/main/dashboard/fan) |
+| `origami_climate` | Button | Shows thermostat action, mode, and corresponding visual state | Requires Base and a climate entity. Target step controls need a separate script; the module does not implement thermostat stepping. | [Room thermostat](https://github.com/hazymorning/origami/blob/main/dashboard/room/living-room.yaml) |
+| `origami_media` | Media-player | Speaker or TV layout, title/artist, cover, inputs, groups, and playback presentation | Requires Base and media-player entities. Speaker groups, alternate players, scripts, and helpers are optional and integration-dependent. | [Music dashboard](https://github.com/hazymorning/origami/tree/main/dashboard/music) |
+| `origami_slider` | Button with slider, sub-buttons | Standalone slider cards or named slider/readout rows | Requires Base for Origami styling and Base-dependent options. Confirm the entity supports the intended slider. | [Lights dashboard](https://github.com/hazymorning/origami/tree/main/dashboard/lights) |
+| `origami_button` | Sub-buttons, button | Button rows/grids, scenes, chips, segmented controls, scrollable rows | Requires Base where shared Base behavior/options are used. Actions and active-state tracking depend on confirmed targets/state sources. | [Favorites dashboard](https://github.com/hazymorning/origami/tree/main/dashboard/favorites) |
+| `origami_header` | Separator | Section headings with values, chips, switches, or tabs | Requires Base. Values need valid entities/templates; tabs can select Origami Graph tabs. | [Rooms header](https://github.com/hazymorning/origami/tree/main/dashboard/rooms) |
+| `origami_tiles` | Sub-buttons | Entity tiles in a grid, scrolling row, or list | Requires Base for normal Origami styling; no helper is inherent to the module. Each tile still needs a real entity or documented state source. | [Favorites tiles](https://github.com/hazymorning/origami/blob/main/dashboard/favorites/tiles.yaml) |
+| `origami_table` | Sub-buttons | Rows of aligned cells with shared columns | Requires Base for shared styling. Column values, entities, and row visibility must match the configured cells. | [Climate table](https://github.com/hazymorning/origami/tree/main/dashboard/climate-table) |
+| `origami_graph` | Button | Entity history as lines, bars, or state blocks; optional tabs, bands, and values | Requires Base and an entity with usable Home Assistant history. Check recorder/statistics and graph units/range; history availability must not be assumed. | [Room temperature graph](https://github.com/hazymorning/origami/blob/main/dashboard/room/living-room.yaml) |
+| `origami_popup` | Pop-up | Popup header, backdrop, close styling, and mini-popups | Requires Base. The opener and pop-up must be in the same view and use matching hashes. Mini-popups contain additional cards/modules as needed. | [Room pop-ups](https://github.com/hazymorning/origami/tree/main/dashboard/room) |
+
+## Shared setup
+
+- Origami's setup guide currently requires Bubble Card 3.4 or later and Bubble Card Tools for module support. Check installed versions instead of assuming they match current repository documentation.
+- Install/import the required Origami modules and select the Origami theme when the requested styling depends on it.
+- The Base module is global and runs first when installed. Other modules expect it; list `origami_base` explicitly on a card when using Base options without another Origami module.
+- A module does not automatically provide Home Assistant entities, helpers, scripts, integrations, or history. Read the matching example README for those prerequisites.

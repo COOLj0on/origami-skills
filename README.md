@@ -4,9 +4,15 @@ Un skill GitHub Copilot pour créer, modifier et dépanner des tableaux de bord 
 
 ## Contenu
 
+- `.github/agents/home-assistant-dashboard.agent.md` — agent spécialisé pour appliquer la méthode du skill et encadrer l’usage facultatif du MCP.
 - `.github/skills/home-assistant-origami-dashboard/SKILL.md` — méthode, règles de conception et garde-fous.
 - `.github/skills/home-assistant-origami-dashboard/references/patterns.md` — modèles YAML et liens vers les exemples du tableau de bord Origami.
-- `.github/skills/home-assistant-origami-dashboard/references/test-cases.md` — scénarios manuels pour vérifier les réponses du skill.
+- `.github/skills/home-assistant-origami-dashboard/references/module-matrix.md` — compatibilité, rôle et prérequis des 11 modules Origami.
+- `.github/skills/home-assistant-origami-dashboard/references/test-cases.md` — scénarios manuels d’acceptation.
+- `.github/skills/home-assistant-origami-dashboard/references/agent-runtime-check.md` — vérification manuelle de l’agent dans le harness Copilot réel.
+- `.github/skills/home-assistant-origami-dashboard/references/source-maintenance.md` — provenance et entretien des références.
+- `.github/skills/home-assistant-origami-dashboard/scripts/validate_skill.py` — contrôle des métadonnées, liens locaux et exemples YAML.
+- `.github/workflows/validate-skill.yml` — exécution automatique de ces contrôles sur push et pull request.
 
 Le skill privilégie les fonctions natives de Bubble Card, puis les modules Origami, les templates intégrés, les helpers/scripts Home Assistant et, en dernier recours, une carte personnalisée. Il ne doit pas inventer d’identifiants d’entités ni d’options.
 
@@ -15,6 +21,14 @@ Le skill privilégie les fonctions natives de Bubble Card, puis les modules Orig
 Pour l’utiliser dans un dépôt, copiez le dossier `.github/skills/home-assistant-origami-dashboard/` dans le même emplacement du dépôt cible. Pour une installation personnelle, placez-le dans `~/.copilot/skills/home-assistant-origami-dashboard/` (sous Windows : `%USERPROFILE%\.copilot\skills\home-assistant-origami-dashboard\`).
 
 Une fois installé, demandez à Copilot de créer ou modifier une vue, une carte ou un pop-up Home Assistant avec Bubble Card et Origami. Fournissez le YAML existant et les identifiants réels des entités concernés. Un MCP Home Assistant peut aider à découvrir les entités si disponible, mais il est facultatif ; le skill privilégie la lecture seule et n’autorise pas de modification en direct sans accord explicite.
+
+L'agent personnalisé se trouve dans `.github/agents/`. Il limite sa liste d'outils à la lecture, la recherche et l'édition de fichiers ; les outils MCP ne sont pas inclus par défaut. Pour utiliser Home Assistant MCP, ajoutez uniquement les identifiants exacts des outils de lecture seule après vérification dans l'environnement Copilot. La liste `tools` dépend du harness et ne remplace jamais les permissions configurées sur le serveur MCP.
+
+## Validation et maintenance
+
+Exécutez localement `python -m pip install PyYAML` puis `python .github/skills/home-assistant-origami-dashboard/scripts/validate_skill.py`. Le workflow GitHub Actions lance le même contrôle. Celui-ci vérifie les frontmatters, les liens Markdown locaux et la syntaxe des blocs YAML d’exemple ; il ne valide pas les templates Origami ni le rendu dans Home Assistant.
+
+Pour le test de l’agent, suivez `references/agent-runtime-check.md` dans le harness Copilot cible : la CI ne peut pas confirmer le chargement du skill ou l’application effective de la liste d’outils. Les références amont sont datées et révisées dans `references/source-maintenance.md`.
 
 ## Références principales
 
