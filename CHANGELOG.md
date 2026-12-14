@@ -4,7 +4,8 @@ Notable changes to this project are recorded here. This changelog began on 2026-
 
 ## [Unreleased]
 
-- No unreleased changes recorded.
+- Added GitHub CLI installation and Agent Skills catalog publishing instructions for GitHub Copilot and compatible agents.
+- Added the MIT license metadata required for recommended Agent Skills publishing checks.
 
 ## [Initial baseline] - 2026-12-10
 

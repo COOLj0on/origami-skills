@@ -1,6 +1,7 @@
 ---
 name: home-assistant-origami-dashboard
 description: 'Create, modify, or troubleshoot Home Assistant Lovelace dashboards built with Bubble Card and Origami. Use for dashboard YAML, room views, cards, pop-ups, lighting, climate, media, tiles, and adapting existing configurations; supports optional Home Assistant MCP discovery when available.'
+license: MIT
 ---
 
 # Home Assistant dashboards with Bubble Card and Origami

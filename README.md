@@ -22,7 +22,38 @@ Un skill GitHub Copilot pour créer, modifier et dépanner des tableaux de bord 
 
 Le skill privilégie les fonctions natives de Bubble Card, puis les modules Origami, les templates intégrés, les helpers/scripts Home Assistant et, en dernier recours, une carte personnalisée. Il ne doit pas inventer d’identifiants d’entités ni d’options.
 
-## Installation
+## Installation depuis GitHub
+
+Ce dépôt publie un Agent Skill au format ouvert Agent Skills. GitHub Copilot et plusieurs autres agents peuvent l’installer depuis le dépôt avec GitHub CLI 2.90.0 ou ultérieur.
+
+Prévisualisez d’abord son contenu :
+
+```shell
+gh skill preview COOLj0on/origami-skills home-assistant-origami-dashboard --allow-hidden-dirs
+```
+
+Installation dans le projet courant pour GitHub Copilot :
+
+```shell
+gh skill install COOLj0on/origami-skills home-assistant-origami-dashboard --agent github-copilot --scope project --allow-hidden-dirs
+```
+
+Pour Claude Code, Codex ou un autre agent pris en charge, remplacez `github-copilot` par son identifiant `--agent` (par exemple `claude-code` ou `codex`). `gh skill install --help` affiche la liste des agents disponibles. Ajoutez `--scope user` pour une installation personnelle. `gh skill update` vérifie ensuite les mises à jour.
+
+Le dossier `.github/agents/` contient en plus un agent personnalisé propre à GitHub Copilot ; le skill reste utilisable séparément dans les autres agents compatibles.
+
+### Publication dans le catalogue des skills GitHub
+
+Après avoir fusionné les changements à publier dans la branche par défaut, validez puis publiez le skill avec GitHub CLI :
+
+```shell
+gh skill publish .github/skills --dry-run
+gh skill publish .github/skills
+```
+
+La publication ajoute le sujet `agent-skills` au dépôt et crée une GitHub Release avec le tag de version choisi dans l’assistant. Elle permet ensuite de découvrir le skill avec `gh skill search` et de l’installer avec `gh skill install`. Le catalogue n’est pas un marketplace d’extensions VS Code : il distribue des Agent Skills portables.
+
+## Installation manuelle
 
 Pour l’utiliser dans un dépôt, copiez le dossier `.github/skills/home-assistant-origami-dashboard/` dans le même emplacement du dépôt cible. Pour une installation personnelle, placez-le dans `~/.copilot/skills/home-assistant-origami-dashboard/` (sous Windows : `%USERPROFILE%\.copilot\skills\home-assistant-origami-dashboard\`).
 
